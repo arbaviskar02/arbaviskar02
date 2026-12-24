@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="Anant Baviskar — The Ascension Codex: Data Science to DevOps, Building things that stay up" />
+<img src="assets/hero.svg" width="100%" alt="Anant Baviskar — Data Science to DevOps, Building things that stay up" />
 
 <br />
 
@@ -8,12 +8,13 @@
 
 </div>
 
-<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
+<img src="assets/divider.svg" width="100%" alt="Section divider" />
 
-## Ship's Log — About
+## About
 
-I trained as a data scientist (**B.Tech CS, Data Science, RCPIT Shirpur**) and built ML projects in NLP, regression and audio analysis.
-Models are only useful when they run reliably, so I'm now going deep on the other half: **Linux, containers, CI/CD, Kubernetes and cloud**, through the **C-DAC program**.
+I trained in data science (B.Tech CS, Data Science, RCPIT Shirpur) and built ML projects in NLP, regression and audio analysis.
+Models only matter when they run reliably, so I'm now learning DevOps through the C-DAC program.
+Current focus: Linux, containers, CI/CD, Kubernetes and cloud.
 
 ```text
 > status      : learning in public
@@ -22,24 +23,34 @@ Models are only useful when they run reliably, so I'm now going deep on the othe
 > fuel        : phonk, chai, one more commit
 ```
 
-<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
+<img src="assets/divider.svg" width="100%" alt="Section divider" />
 
-## Cursed Techniques *(skill constellation)*
+## Current Projects
 
-<img src="assets/skills.svg" width="100%" alt="Cursed Techniques skill constellation — Solid: Python, Pandas, scikit-learn, SQL, Git. In training: Linux, Bash, Docker, Jenkins, Kubernetes, Terraform, AWS." />
+- **Deltrix** — *In progress*
+  An algorithmic reconciliation engine with exception case tracking. C-DAC team project of 4. My role: data and ML.
+  **Stack:** Java/Spring Boot, React, MySQL, Python, scikit-learn, Docker. Built with AI coding tools.
 
-Grouped by what I use them for — honest about what's **Solid** and what's still **In training**.
+- **[Bug Museum](https://github.com/arbaviskar02/bug-museum)** — *In progress*
+  Replays past fixed bugs from Git history. Git reader and scan are merged; replay is next.
+  **Stack:** Python, pytest.
+
+<img src="assets/divider.svg" width="100%" alt="Section divider" />
+
+## Skills
+
+<img src="assets/skills.svg" width="100%" alt="Skills overview — Solid: Python, Pandas, scikit-learn, SQL, Git. In training: Linux, Bash, Docker, Jenkins, Kubernetes, Terraform, AWS." />
 
 - **Solid:** `Python` · `Pandas` · `scikit-learn` · `SQL` · `Git`
 - **In training:** `Linux` · `Bash` · `Docker` · `Jenkins` · `Kubernetes` · `Terraform` · `AWS`
 
-<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
+<img src="assets/divider.svg" width="100%" alt="Section divider" />
 
-## Training Arc *(star map)*
+## Roadmap
 
-<img src="assets/roadmap.svg" width="100%" alt="Training Arc star map of 6 planets: Linux (current), Networking (next), Containers (next), CI/CD, Kubernetes, and Cloud + IaC." />
+<img src="assets/roadmap.svg" width="100%" alt="Learning roadmap — Linux (current), Networking (next), Containers (next), CI/CD, Kubernetes, Cloud + IaC." />
 
-| # | Sector | Focus | Status |
+| # | Area | Focus | Status |
 |:-:|:--|:--|:--:|
 | 1 | **Linux** | processes, permissions, cron, diagnostics | `ACTIVE` |
 | 2 | **Networking** | TCP/IP, DNS, NGINX, TLS | `NEXT` |
@@ -48,40 +59,32 @@ Grouped by what I use them for — honest about what's **Solid** and what's stil
 | 5 | **Kubernetes** | pods, services, HPA, ingress | `QUEUED` |
 | 6 | **Cloud + IaC** | Terraform, Ansible, AWS | `QUEUED` |
 
-<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
+<img src="assets/divider.svg" width="100%" alt="Section divider" />
 
-## Domain Expansion *(flagship quest)*
+## Other Projects
 
-<img src="assets/quest.svg" width="100%" alt="Domain Expansion five-stage portal sequence for Resume Analyzer to production: 01 Notebook, 02 Python module, 03 Docker image, 04 CI/CD pipeline, 05 Kubernetes." />
+- **Resume vs Job Match Analyzer** — *Planned goal*
+  Scores a resume against a job description and reports skill gaps. Goal: take it from a notebook to a containerised API behind CI/CD on Kubernetes.
+  **Stack:** Python, spaCy, Pandas.
 
-> **Resume Analyzer → production.**
-> Take my NLP resume-matching tool from a notebook to a containerised API, behind a CI/CD pipeline, running on Kubernetes. *(In progress — not yet shipped.)*
+  <!-- TODO: add Resume vs Job Match Analyzer repository link once confirmed/published -->
 
-`[01] Notebook` → `[02] Python module` → `[03] Docker image` → `[04] CI/CD pipeline` → `[05] Kubernetes`
+<img src="assets/quest.svg" width="100%" alt="Resume Analyzer deployment plan — 01 Notebook, 02 Python module, 03 Docker image, 04 CI/CD pipeline, 05 Kubernetes." />
 
-<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
+- **[Portfolio](https://anant-portfolio-infinity.vercel.app)** — *Live*
+  My site, with project write-ups.
+  **Stack:** Next.js, Contentful, Vercel.
 
-## Relic Vault *(projects)*
+<img src="assets/divider.svg" width="100%" alt="Section divider" />
 
-| Artifact | Status | What it does | Stack |
-|:--|:--:|:--|:--|
-| **[Portfolio](https://anant-portfolio-infinity.vercel.app)** | `Live` | My site, with project write-ups | Next.js, Contentful, Vercel |
-| **Resume vs Job Match Analyzer** | `Forging` | Scores a resume against a job description and reports skill gaps | Python, spaCy, Pandas |
-
-<!-- TODO: add Resume vs Job Match Analyzer repository link once confirmed/published -->
-
-<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
-
-## Binding Vows *(operating principles)*
-
-Restrictions that make me stronger:
+## Principles
 
 - **One lab, one commit, every day.**
 - **I only claim what I can build and explain.**
 - **If I automate it once, I never do it by hand again.**
 - **Every project ships with a README a stranger can follow.**
 
-<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
+<img src="assets/divider.svg" width="100%" alt="Section divider" />
 
 ## Off the Clock
 
@@ -89,9 +92,9 @@ Restrictions that make me stronger:
 - **Playing:** Roguelikes and tactical PC games
 - **Listening:** Phonk and chill instrumentals
 
-<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
+<img src="assets/divider.svg" width="100%" alt="Section divider" />
 
-## Comms Beacon *(contact)*
+## Contact
 
 - Email: [baviskaranant7@gmail.com](mailto:baviskaranant7@gmail.com)
 - LinkedIn: [linkedin.com/in/anant-baviskar-b07b25236](https://www.linkedin.com/in/anant-baviskar-b07b25236)
@@ -103,4 +106,4 @@ Open to internships, DevOps / cloud roles and study partners.
 
 <br />
 
-<img src="assets/footer.svg" width="100%" alt="End of Log — One lab, one commit, every day." />
+<img src="assets/footer.svg" width="100%" alt="Anant Baviskar — One lab, one commit, every day." />
