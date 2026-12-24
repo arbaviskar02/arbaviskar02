@@ -1,83 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" aria-labelledby="t d">
-  <title id="t">Domain Expansion — Five-Stage Portal Sequence</title>
-  <desc id="d">Resume Analyzer to production portal sequence: 01 Notebook, 02 Python module, 03 Docker image, 04 CI/CD pipeline, 05 Kubernetes.</desc>
+  <title id="t">Resume Analyzer Deployment Plan</title>
+  <desc id="d">Planned five-stage path for Resume Analyzer: 01 Notebook, 02 Python module, 03 Docker image, 04 CI/CD pipeline, 05 Kubernetes.</desc>
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090910"/><stop offset="55%" stop-color="#0d0d14"/><stop offset="100%" stop-color="#19112b"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#08080a"/><stop offset="55%" stop-color="#140a0d"/><stop offset="100%" stop-color="#08080a"/>
     </linearGradient>
     <linearGradient id="bd" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5ef2ff"/><stop offset="50%" stop-color="#8b1220"/><stop offset="100%" stop-color="#e8c26a"/>
+      <stop offset="0%" stop-color="#4a0a12"/><stop offset="50%" stop-color="#a4101f"/><stop offset="100%" stop-color="#4a0a12"/>
     </linearGradient>
     <linearGradient id="beam" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#e8c26a"/><stop offset="50%" stop-color="#5ef2ff"/><stop offset="100%" stop-color="#2b1b4d"/>
+      <stop offset="0%" stop-color="#e8e0d5"/><stop offset="50%" stop-color="#a4101f"/><stop offset="100%" stop-color="#4a0a12"/>
     </linearGradient>
     <style>
-      .h { font: 800 32px 'Segoe UI', system-ui, -apple-system, sans-serif; letter-spacing: 3px; }
-      .sub { font: 600 28px ui-monospace, Menlo, Consolas, monospace; }
-      .st { font: 700 30px 'Segoe UI', system-ui, -apple-system, sans-serif; }
-      .no { font: 700 28px ui-monospace, Menlo, Consolas, monospace; }
-      .flow { stroke-dasharray: 14 10; animation: drop 4s linear infinite; }
-      .pg { animation: pulse 2.8s ease-in-out infinite; }
-      .pg2 { animation: pulse 2.8s ease-in-out 0.9s infinite; }
-      @keyframes drop { to { stroke-dashoffset: -48; } }
+      .h { font: 700 32px Georgia, 'Palatino Linotype', 'Times New Roman', serif; letter-spacing: 4px; }
+      .sub { font: 400 28px Georgia, 'Times New Roman', serif; font-style: italic; }
+      .st { font: 700 30px Georgia, 'Times New Roman', serif; }
+      .no { font: 600 28px Georgia, 'Times New Roman', serif; }
+      .flow { stroke-dasharray: 12 10; animation: drop 7s linear infinite; }
+      .pg { animation: pulse 4.5s ease-in-out infinite; }
+      @keyframes drop { to { stroke-dashoffset: -44; } }
       @keyframes pulse { 0%,100% { opacity: 0.65; } 50% { opacity: 1; } }
       @media (prefers-reduced-motion: reduce) {
-        .flow,.pg,.pg2 { animation: none !important; opacity: 1 !important; }
+        .flow,.pg { animation: none !important; opacity: 1 !important; }
       }
     </style>
   </defs>
-  <rect x="4" y="4" width="792" height="532" rx="18" fill="url(#bg)" stroke="url(#bd)" stroke-width="2"/>
+  <rect x="6" y="6" width="788" height="528" rx="14" fill="url(#bg)" stroke="url(#bd)" stroke-width="2"/>
+  <rect x="16" y="16" width="768" height="508" rx="9" fill="none" stroke="#4a0a12" stroke-width="1" opacity="0.65"/>
 
-  <text x="400" y="54" text-anchor="middle" class="h" fill="#5ef2ff">DOMAIN EXPANSION</text>
-  <text x="400" y="96" text-anchor="middle" class="sub" fill="#e8c26a">Resume Analyzer &#8594; production</text>
-  <line x1="88" y1="114" x2="712" y2="114" stroke="#2b1b4d" stroke-width="1.5"/>
+  <text x="400" y="58" text-anchor="middle" class="h" fill="#e8e0d5">RESUME ANALYZER</text>
+  <text x="400" y="96" text-anchor="middle" class="sub" fill="#8a8286">Planned goal: notebook to production</text>
+  <line x1="120" y1="114" x2="680" y2="114" stroke="#4a0a12" stroke-width="1.5"/>
 
-  <!-- Vertical energy conduit linking 5 portals -->
-  <line x1="116" y1="162" x2="116" y2="474" stroke="#2b1b4d" stroke-width="6"/>
-  <line class="flow" x1="116" y1="162" x2="116" y2="474" stroke="url(#beam)" stroke-width="3.5"/>
+  <line x1="116" y1="162" x2="116" y2="474" stroke="#4a0a12" stroke-width="4"/>
+  <line class="flow" x1="116" y1="162" x2="116" y2="474" stroke="url(#beam)" stroke-width="2.5"/>
 
-  <!-- Stage 1 -->
   <g>
-    <rect x="172" y="132" width="564" height="60" rx="12" fill="#161127" stroke="#e8c26a" stroke-opacity="0.7" stroke-width="1.8"/>
-    <circle cx="116" cy="162" r="24" fill="#0d0d14" stroke="#e8c26a" stroke-width="3"/>
-    <circle class="pg" cx="116" cy="162" r="11" fill="#e8c26a"/>
-    <text x="200" y="172" class="st" fill="#f4f7ff">Notebook</text>
-    <text x="708" y="172" text-anchor="end" class="no" fill="#e8c26a">01</text>
+    <rect x="172" y="132" width="564" height="60" rx="10" fill="#140a0d" stroke="#8a8286" stroke-opacity="0.55" stroke-width="1.4"/>
+    <circle cx="116" cy="162" r="22" fill="#08080a" stroke="#e8e0d5" stroke-width="2"/>
+    <circle cx="116" cy="162" r="8" fill="#e8e0d5"/>
+    <text x="200" y="172" class="st" fill="#e8e0d5">Notebook</text>
+    <text x="708" y="172" text-anchor="end" class="no" fill="#8a8286">01</text>
   </g>
 
-  <!-- Stage 2 -->
   <g>
-    <rect x="172" y="210" width="564" height="60" rx="12" fill="#161127" stroke="#5ef2ff" stroke-opacity="0.72" stroke-width="1.8"/>
-    <circle cx="116" cy="240" r="24" fill="#0d0d14" stroke="#5ef2ff" stroke-width="3"/>
-    <circle class="pg2" cx="116" cy="240" r="11" fill="#5ef2ff"/>
-    <text x="200" y="250" class="st" fill="#f4f7ff">Python module</text>
-    <text x="708" y="250" text-anchor="end" class="no" fill="#5ef2ff">02</text>
+    <rect x="172" y="210" width="564" height="60" rx="10" fill="#140a0d" stroke="#4a0a12" stroke-width="1.6"/>
+    <circle cx="116" cy="240" r="22" fill="#08080a" stroke="#a4101f" stroke-width="2"/>
+    <circle class="pg" cx="116" cy="240" r="8" fill="#a4101f"/>
+    <text x="200" y="250" class="st" fill="#e8e0d5">Python module</text>
+    <text x="708" y="250" text-anchor="end" class="no" fill="#8a8286">02</text>
   </g>
 
-  <!-- Stage 3 -->
   <g>
-    <rect x="172" y="288" width="564" height="60" rx="12" fill="#231231" stroke="#8b1220" stroke-width="2.2"/>
-    <circle class="pg" cx="116" cy="318" r="26" fill="#2b1b4d" stroke="#ff6b7c" stroke-width="3"/>
-    <circle cx="116" cy="318" r="11" fill="#5ef2ff"/>
-    <text x="200" y="328" class="st" fill="#ffffff">Docker image</text>
-    <text x="708" y="328" text-anchor="end" class="no" fill="#ff8f9b">03</text>
+    <rect x="172" y="288" width="564" height="60" rx="10" fill="#140a0d" stroke="#a4101f" stroke-width="1.8"/>
+    <circle class="pg" cx="116" cy="318" r="23" fill="#4a0a12" stroke="#a4101f" stroke-width="2.2"/>
+    <circle cx="116" cy="318" r="8" fill="#e8e0d5"/>
+    <text x="200" y="328" class="st" fill="#e8e0d5">Docker image</text>
+    <text x="708" y="328" text-anchor="end" class="no" fill="#a4101f">03</text>
   </g>
 
-  <!-- Stage 4 -->
   <g>
-    <rect x="172" y="366" width="564" height="60" rx="12" fill="#12101f" stroke="#2b1b4d" stroke-width="2"/>
-    <circle cx="116" cy="396" r="24" fill="#0d0d14" stroke="#6f5a99" stroke-width="2.5"/>
-    <circle cx="116" cy="396" r="8" fill="#2b1b4d"/>
-    <text x="200" y="406" class="st" fill="#c9d0e4">CI/CD pipeline</text>
-    <text x="708" y="406" text-anchor="end" class="no" fill="#9ea6c2">04</text>
+    <rect x="172" y="366" width="564" height="60" rx="10" fill="#08080a" stroke="#4a0a12" stroke-width="1.4"/>
+    <circle cx="116" cy="396" r="22" fill="#08080a" stroke="#4a0a12" stroke-width="2"/>
+    <circle cx="116" cy="396" r="6" fill="#4a0a12"/>
+    <text x="200" y="406" class="st" fill="#8a8286">CI/CD pipeline</text>
+    <text x="708" y="406" text-anchor="end" class="no" fill="#8a8286">04</text>
   </g>
 
-  <!-- Stage 5 -->
   <g>
-    <rect x="172" y="444" width="564" height="60" rx="12" fill="#12101f" stroke="#2b1b4d" stroke-width="2"/>
-    <circle cx="116" cy="474" r="24" fill="#0d0d14" stroke="#6f5a99" stroke-width="2.5"/>
-    <circle cx="116" cy="474" r="8" fill="#2b1b4d"/>
-    <text x="200" y="484" class="st" fill="#c9d0e4">Kubernetes</text>
-    <text x="708" y="484" text-anchor="end" class="no" fill="#9ea6c2">05</text>
+    <rect x="172" y="444" width="564" height="60" rx="10" fill="#08080a" stroke="#4a0a12" stroke-width="1.4"/>
+    <circle cx="116" cy="474" r="22" fill="#08080a" stroke="#4a0a12" stroke-width="2"/>
+    <circle cx="116" cy="474" r="6" fill="#4a0a12"/>
+    <text x="200" y="484" class="st" fill="#8a8286">Kubernetes</text>
+    <text x="708" y="484" text-anchor="end" class="no" fill="#8a8286">05</text>
   </g>
 </svg>
