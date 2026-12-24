@@ -52,6 +52,8 @@ Grouped by what I use them for — honest about what's **Solid** and what's stil
 
 ## Domain Expansion *(flagship quest)*
 
+<img src="assets/quest.svg" width="100%" alt="Domain Expansion five-stage portal sequence for Resume Analyzer to production: 01 Notebook, 02 Python module, 03 Docker image, 04 CI/CD pipeline, 05 Kubernetes." />
+
 > **Resume Analyzer → production.**
 > Take my NLP resume-matching tool from a notebook to a containerised API, behind a CI/CD pipeline, running on Kubernetes. *(In progress — not yet shipped.)*
 
