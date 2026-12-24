@@ -26,6 +26,8 @@ Models are only useful when they run reliably, so I'm now going deep on the othe
 
 ## Cursed Techniques *(skill constellation)*
 
+<img src="assets/skills.svg" width="100%" alt="Cursed Techniques skill constellation — Solid: Python, Pandas, scikit-learn, SQL, Git. In training: Linux, Bash, Docker, Jenkins, Kubernetes, Terraform, AWS." />
+
 Grouped by what I use them for — honest about what's **Solid** and what's still **In training**.
 
 - **Solid:** `Python` · `Pandas` · `scikit-learn` · `SQL` · `Git`

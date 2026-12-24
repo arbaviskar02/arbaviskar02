@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" width="800" height="580" role="img" aria-labelledby="t d">
+  <title id="t">Cursed Techniques — Skill Constellation</title>
+  <desc id="d">Constellation skill tree. Solid stars burning bright: Python, Pandas, scikit-learn, SQL, Git. In training stars pulsing: Linux, Bash, Docker, Jenkins, Kubernetes, Terraform, AWS.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090910"/>
+      <stop offset="55%" stop-color="#0d0d14"/>
+      <stop offset="100%" stop-color="#19112b"/>
+    </linearGradient>
+    <radialGradient id="gv" cx="25%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#2b1b4d" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0d0d14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gc" cx="78%" cy="76%" r="55%">
+      <stop offset="0%" stop-color="#8b1220" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0d0d14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5ef2ff"/>
+      <stop offset="50%" stop-color="#2b1b4d"/>
+      <stop offset="100%" stop-color="#e8c26a"/>
+    </linearGradient>
+    <style>
+      .h { font: 800 32px 'Segoe UI', system-ui, -apple-system, sans-serif; letter-spacing: 3px; }
+      .k { font: 700 28px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 2px; }
+      .l { font: 600 28px 'Segoe UI', system-ui, -apple-system, sans-serif; }
+      .s { animation: glow 3.4s ease-in-out infinite; }
+      .t { animation: charge 2.6s ease-in-out infinite; }
+      .t2 { animation: charge 2.6s ease-in-out 0.8s infinite; }
+      .t3 { animation: charge 2.6s ease-in-out 1.5s infinite; }
+      .ln { stroke-dasharray: 8 6; animation: flow 14s linear infinite; }
+      @keyframes glow { 0%,100% { opacity: 0.78; } 50% { opacity: 1; } }
+      @keyframes charge { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+      @keyframes flow { to { stroke-dashoffset: -140; } }
+      @media (prefers-reduced-motion: reduce) {
+        .s,.t,.t2,.t3,.ln { animation: none !important; opacity: 1 !important; }
+      }
+    </style>
+  </defs>
+  <rect x="4" y="4" width="792" height="572" rx="18" fill="url(#bg)" stroke="url(#bd)" stroke-width="2"/>
+  <rect x="5" y="5" width="790" height="570" rx="17" fill="url(#gv)"/>
+  <rect x="5" y="5" width="790" height="570" rx="17" fill="url(#gc)"/>
+
+  <!-- Background dust -->
+  <g fill="#e8ebf5" opacity="0.4">
+    <circle cx="54" cy="60" r="1.3"/><circle cx="746" cy="54" r="1.2"/><circle cx="72" cy="306" r="1.1"/>
+    <circle cx="728" cy="298" r="1.4"/><circle cx="48" cy="522" r="1.2"/><circle cx="752" cy="520" r="1.1"/>
+    <circle cx="212" cy="96" r="1"/><circle cx="592" cy="94" r="1.1"/><circle cx="400" cy="316" r="1.5" fill="#5ef2ff"/>
+  </g>
+
+  <!-- Title -->
+  <text x="400" y="56" text-anchor="middle" class="h" fill="#5ef2ff">CURSED TECHNIQUES</text>
+  <line x1="88" y1="74" x2="712" y2="74" stroke="#2b1b4d" stroke-width="1.5"/>
+
+  <!-- SOLID CLUSTER -->
+  <text x="400" y="112" text-anchor="middle" class="k" fill="#e8c26a">SOLID</text>
+  <g stroke="#e8c26a" stroke-opacity="0.52" stroke-width="2" fill="none">
+    <line x1="140" y1="162" x2="400" y2="152"/>
+    <line x1="400" y1="152" x2="660" y2="162"/>
+    <line x1="140" y1="162" x2="255" y2="242"/>
+    <line x1="400" y1="152" x2="255" y2="242"/>
+    <line x1="400" y1="152" x2="545" y2="242"/>
+    <line x1="660" y1="162" x2="545" y2="242"/>
+    <line x1="255" y1="242" x2="545" y2="242" stroke="#5ef2ff" stroke-opacity="0.4"/>
+  </g>
+  <!-- Solid stars -->
+  <g class="s">
+    <circle cx="140" cy="162" r="16" fill="#e8c26a" opacity="0.22"/><polygon points="140,149 144,158 153,162 144,166 140,175 136,166 127,162 136,158" fill="#e8c26a"/>
+    <circle cx="400" cy="152" r="18" fill="#5ef2ff" opacity="0.26"/><polygon points="400,138 404,148 414,152 404,156 400,166 396,156 386,152 396,148" fill="#5ef2ff"/>
+    <circle cx="660" cy="162" r="16" fill="#e8c26a" opacity="0.22"/><polygon points="660,149 664,158 673,162 664,166 660,175 656,166 647,162 656,158" fill="#e8c26a"/>
+    <circle cx="255" cy="242" r="16" fill="#5ef2ff" opacity="0.24"/><polygon points="255,229 259,238 268,242 259,246 255,255 251,246 242,242 251,238" fill="#5ef2ff"/>
+    <circle cx="545" cy="242" r="16" fill="#e8c26a" opacity="0.22"/><polygon points="545,229 549,238 558,242 549,246 545,255 541,246 532,242 541,238" fill="#e8c26a"/>
+  </g>
+  <g fill="#f4f7ff" text-anchor="middle" class="l">
+    <text x="140" y="208">Python</text>
+    <text x="400" y="198">Pandas</text>
+    <text x="660" y="208">SQL</text>
+    <text x="255" y="288">scikit-learn</text>
+    <text x="545" y="288">Git</text>
+  </g>
+
+  <line x1="88" y1="316" x2="712" y2="316" stroke="#8b1220" stroke-opacity="0.6" stroke-width="1.5"/>
+
+  <!-- IN TRAINING CLUSTER -->
+  <text x="400" y="356" text-anchor="middle" class="k" fill="#ff8f9b">IN TRAINING</text>
+  <g class="ln" stroke="#8b1220" stroke-opacity="0.8" stroke-width="2" fill="none">
+    <line x1="118" y1="400" x2="305" y2="400"/>
+    <line x1="305" y1="400" x2="495" y2="400"/>
+    <line x1="495" y1="400" x2="682" y2="400"/>
+    <line x1="118" y1="400" x2="168" y2="494"/>
+    <line x1="305" y1="400" x2="400" y2="494"/>
+    <line x1="495" y1="400" x2="400" y2="494"/>
+    <line x1="682" y1="400" x2="632" y2="494"/>
+  </g>
+  <!-- Pulsing charging stars -->
+  <g>
+    <g class="t"><circle cx="118" cy="400" r="17" fill="#8b1220" opacity="0.45"/><circle cx="118" cy="400" r="10" fill="none" stroke="#ff8f9b" stroke-width="2"/><circle cx="118" cy="400" r="5" fill="#e8c26a"/></g>
+    <g class="t2"><circle cx="305" cy="400" r="17" fill="#8b1220" opacity="0.45"/><circle cx="305" cy="400" r="10" fill="none" stroke="#ff8f9b" stroke-width="2"/><circle cx="305" cy="400" r="5" fill="#5ef2ff"/></g>
+    <g class="t3"><circle cx="495" cy="400" r="17" fill="#8b1220" opacity="0.45"/><circle cx="495" cy="400" r="10" fill="none" stroke="#ff8f9b" stroke-width="2"/><circle cx="495" cy="400" r="5" fill="#5ef2ff"/></g>
+    <g class="t"><circle cx="682" cy="400" r="17" fill="#8b1220" opacity="0.45"/><circle cx="682" cy="400" r="10" fill="none" stroke="#ff8f9b" stroke-width="2"/><circle cx="682" cy="400" r="5" fill="#e8c26a"/></g>
+    <g class="t2"><circle cx="168" cy="494" r="17" fill="#2b1b4d" opacity="0.8"/><circle cx="168" cy="494" r="10" fill="none" stroke="#ff8f9b" stroke-width="2"/><circle cx="168" cy="494" r="5" fill="#ff8f9b"/></g>
+    <g class="t3"><circle cx="400" cy="494" r="17" fill="#2b1b4d" opacity="0.8"/><circle cx="400" cy="494" r="10" fill="none" stroke="#5ef2ff" stroke-width="2"/><circle cx="400" cy="494" r="5" fill="#5ef2ff"/></g>
+    <g class="t"><circle cx="632" cy="494" r="17" fill="#2b1b4d" opacity="0.8"/><circle cx="632" cy="494" r="10" fill="none" stroke="#ff8f9b" stroke-width="2"/><circle cx="632" cy="494" r="5" fill="#e8c26a"/></g>
+  </g>
+  <g fill="#f0dce2" text-anchor="middle" class="l">
+    <text x="118" y="446">Linux</text>
+    <text x="305" y="446">Bash</text>
+    <text x="495" y="446">Docker</text>
+    <text x="682" y="446">AWS</text>
+    <text x="168" y="540">Jenkins</text>
+    <text x="400" y="540">Kubernetes</text>
+    <text x="632" y="540">Terraform</text>
+  </g>
+</svg>
