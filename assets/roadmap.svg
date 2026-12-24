@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-labelledby="t d">
+  <title id="t">Learning Roadmap</title>
+  <desc id="d">Six-stage roadmap: Linux (current), Networking (next), Containers (next), CI/CD, Kubernetes, and Cloud plus IaC.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#08080a"/><stop offset="55%" stop-color="#140a0d"/><stop offset="100%" stop-color="#08080a"/>
+    </linearGradient>
+    <radialGradient id="active" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a4101f" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#4a0a12" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a0a12"/><stop offset="50%" stop-color="#a4101f"/><stop offset="100%" stop-color="#4a0a12"/>
+    </linearGradient>
+    <style>
+      .h { font: 700 34px Georgia, 'Palatino Linotype', 'Times New Roman', serif; letter-spacing: 5px; }
+      .l { font: 700 28px Georgia, 'Times New Roman', serif; }
+      .k { font: 600 28px Georgia, 'Times New Roman', serif; letter-spacing: 1.5px; }
+      .route { stroke-dasharray: 8 8; animation: dash 20s linear infinite; }
+      .pulse { transform-origin: 150px 162px; animation: beat 5s ease-in-out infinite; }
+      .spin { transform-origin: 150px 162px; animation: rot 28s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -160; } }
+      @keyframes beat { 0%,100% { transform: scale(0.94); opacity: 0.72; } 50% { transform: scale(1.06); opacity: 1; } }
+      @keyframes rot { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .route,.pulse,.spin { animation: none !important; opacity: 1 !important; transform: none !important; }
+      }
+    </style>
+  </defs>
+  <rect x="6" y="6" width="788" height="508" rx="14" fill="url(#bg)" stroke="url(#bd)" stroke-width="2"/>
+  <rect x="16" y="16" width="768" height="488" rx="9" fill="none" stroke="#4a0a12" stroke-width="1" opacity="0.65"/>
+
+  <text x="400" y="60" text-anchor="middle" class="h" fill="#e8e0d5">ROADMAP</text>
+  <line x1="120" y1="78" x2="680" y2="78" stroke="#4a0a12" stroke-width="1.5"/>
+
+  <!-- Subtle S-curve path connecting 6 nodes -->
+  <path class="route" d="M150,162 L650,162 C724,162 724,294 650,294 L150,294 C76,294 76,378 150,378 L650,378" fill="none" stroke="#8a8286" stroke-opacity="0.42" stroke-width="2"/>
+
+  <!-- 1: Linux (CURRENT) -->
+  <circle class="pulse" cx="150" cy="162" r="52" fill="url(#active)"/>
+  <circle class="spin" cx="150" cy="162" r="34" fill="none" stroke="#a4101f" stroke-width="1.6" stroke-dasharray="12 10"/>
+  <circle cx="150" cy="162" r="23" fill="#a4101f" stroke="#e8e0d5" stroke-width="1.8"/>
+  <circle cx="143" cy="155" r="5" fill="#e8e0d5" opacity="0.55"/>
+  <text x="150" y="226" text-anchor="middle" class="l" fill="#e8e0d5">Linux</text>
+  <text x="150" y="262" text-anchor="middle" class="k" fill="#a4101f">NOW</text>
+
+  <!-- 2: Networking -->
+  <ellipse cx="400" cy="162" rx="34" ry="10" fill="none" stroke="#8a8286" stroke-opacity="0.55" stroke-width="1.5" transform="rotate(-14 400 162)"/>
+  <circle cx="400" cy="162" r="21" fill="#140a0d" stroke="#e8e0d5" stroke-width="1.8"/>
+  <text x="400" y="226" text-anchor="middle" class="l" fill="#e8e0d5">Networking</text>
+  <text x="400" y="262" text-anchor="middle" class="k" fill="#8a8286">NEXT</text>
+
+  <!-- 3: Containers -->
+  <circle cx="650" cy="162" r="21" fill="#140a0d" stroke="#e8e0d5" stroke-width="1.8"/>
+  <path d="M629,162 A21,21 0 0,1 671,162" fill="none" stroke="#a4101f" stroke-width="1.8"/>
+  <text x="650" y="226" text-anchor="middle" class="l" fill="#e8e0d5">Containers</text>
+  <text x="650" y="262" text-anchor="middle" class="k" fill="#8a8286">NEXT</text>
+
+  <!-- 4: CI/CD -->
+  <circle cx="150" cy="378" r="20" fill="#140a0d" stroke="#4a0a12" stroke-width="2.2"/>
+  <circle cx="150" cy="378" r="6" fill="#4a0a12"/>
+  <text x="150" y="442" text-anchor="middle" class="l" fill="#e8e0d5">CI/CD</text>
+  <text x="150" y="478" text-anchor="middle" class="k" fill="#8a8286">04</text>
+
+  <!-- 5: Kubernetes -->
+  <ellipse cx="400" cy="378" rx="34" ry="10" fill="none" stroke="#4a0a12" stroke-width="1.6" transform="rotate(14 400 378)"/>
+  <circle cx="400" cy="378" r="20" fill="#140a0d" stroke="#4a0a12" stroke-width="2.2"/>
+  <circle cx="400" cy="378" r="6" fill="#a4101f"/>
+  <text x="400" y="442" text-anchor="middle" class="l" fill="#e8e0d5">Kubernetes</text>
+  <text x="400" y="478" text-anchor="middle" class="k" fill="#8a8286">05</text>
+
+  <!-- 6: Cloud + IaC -->
+  <circle cx="650" cy="378" r="20" fill="#140a0d" stroke="#4a0a12" stroke-width="2.2"/>
+  <circle cx="650" cy="378" r="6" fill="#8a8286" opacity="0.65"/>
+  <text x="650" y="442" text-anchor="middle" class="l" fill="#e8e0d5">Cloud + IaC</text>
+  <text x="650" y="478" text-anchor="middle" class="k" fill="#8a8286">06</text>
+</svg>

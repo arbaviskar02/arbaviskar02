@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="t d">
+  <title id="t">Anant Baviskar — Data Science to DevOps</title>
+  <desc id="d">Gothic hero banner with blood moon, pointed arches, soft drifting mist, and subtitle Data Science to DevOps, Building things that stay up.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#08080a"/>
+      <stop offset="62%" stop-color="#140a0d"/>
+      <stop offset="100%" stop-color="#08080a"/>
+    </linearGradient>
+    <radialGradient id="moon-glow" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#a4101f" stop-opacity="0.48"/>
+      <stop offset="42%" stop-color="#4a0a12" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon-disc" cx="44%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#a4101f"/>
+      <stop offset="68%" stop-color="#4a0a12"/>
+      <stop offset="100%" stop-color="#140a0d"/>
+    </radialGradient>
+    <linearGradient id="mist" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8a8286" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8a8286" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#8a8286" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a0a12"/>
+      <stop offset="50%" stop-color="#a4101f"/>
+      <stop offset="100%" stop-color="#4a0a12"/>
+    </linearGradient>
+    <linearGradient id="scrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#08080a" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#08080a" stop-opacity="0.68"/>
+      <stop offset="50%" stop-color="#08080a" stop-opacity="0.82"/>
+      <stop offset="78%" stop-color="#08080a" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect x="6" y="6" width="788" height="408" rx="14"/>
+    </clipPath>
+    <style>
+      .name {
+        font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+        font-size: 56px;
+        font-weight: 700;
+        letter-spacing: 5px;
+      }
+      .sub1 {
+        font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+        font-size: 30px;
+        font-weight: 400;
+        letter-spacing: 1px;
+        paint-order: stroke;
+        stroke: #08080a;
+        stroke-width: 5px;
+        stroke-linejoin: round;
+      }
+      .sub2 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 28px;
+        font-style: italic;
+        letter-spacing: 0.4px;
+        paint-order: stroke;
+        stroke: #08080a;
+        stroke-width: 5px;
+        stroke-linejoin: round;
+      }
+      .moon-pulse { transform-origin: 400px 180px; animation: breathe 9s ease-in-out infinite; }
+      .mist-a { animation: driftA 22s ease-in-out infinite; }
+      .mist-b { animation: driftB 28s ease-in-out infinite; }
+      .title-in { animation: reveal 2.2s ease-out both; }
+      .sub-in { animation: fadeUp 1.8s ease-out 0.6s both; }
+      .star { animation: twinkle 6s ease-in-out infinite; }
+      .star2 { animation: twinkle 7.5s ease-in-out 2s infinite; }
+      @keyframes breathe { 0%,100% { transform: scale(0.98); opacity: 0.85; } 50% { transform: scale(1.04); opacity: 1; } }
+      @keyframes driftA { 0%,100% { transform: translateX(-36px); opacity: 0.55; } 50% { transform: translateX(36px); opacity: 0.9; } }
+      @keyframes driftB { 0%,100% { transform: translateX(42px); opacity: 0.45; } 50% { transform: translateX(-42px); opacity: 0.8; } }
+      @keyframes reveal { from { opacity: 0; letter-spacing: 8px; } to { opacity: 1; letter-spacing: 5px; } }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes twinkle { 0%,100% { opacity: 0.3; } 50% { opacity: 0.85; } }
+      @media (prefers-reduced-motion: reduce) {
+        .moon-pulse,.mist-a,.mist-b,.title-in,.sub-in,.star,.star2 {
+          animation: none !important; opacity: 1 !important; transform: none !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect x="0" y="0" width="800" height="420" fill="url(#sky)"/>
+    <rect x="0" y="0" width="800" height="420" fill="url(#moon-glow)"/>
+
+    <!-- Sparse muted stars -->
+    <g fill="#e8e0d5">
+      <circle class="star" cx="92" cy="64" r="1.1"/><circle class="star2" cx="176" cy="48" r="0.9"/>
+      <circle class="star" cx="264" cy="76" r="1.0"/><circle class="star2" cx="536" cy="72" r="1.0"/>
+      <circle class="star" cx="628" cy="52" r="1.1"/><circle class="star2" cx="712" cy="68" r="0.9"/>
+      <circle class="star" cx="66" cy="148" r="0.9"/><circle class="star2" cx="734" cy="156" r="1.0"/>
+    </g>
+
+    <!-- Blood moon -->
+    <g class="moon-pulse">
+      <circle cx="400" cy="180" r="126" fill="none" stroke="#4a0a12" stroke-width="1" opacity="0.7"/>
+      <circle cx="400" cy="180" r="108" fill="url(#moon-disc)"/>
+      <circle cx="400" cy="180" r="108" fill="none" stroke="#a4101f" stroke-width="1.5" opacity="0.65"/>
+      <!-- Subtle crater shadow rings -->
+      <circle cx="372" cy="152" r="18" fill="#140a0d" opacity="0.32"/>
+      <circle cx="430" cy="206" r="24" fill="#140a0d" opacity="0.28"/>
+      <circle cx="418" cy="142" r="10" fill="#140a0d" opacity="0.24"/>
+    </g>
+
+    <!-- Thin gothic pointed arches -->
+    <g fill="none" stroke-linecap="round">
+      <!-- Outer cathedral arch -->
+      <path d="M128,414 L128,220 Q128,96 400,26 Q672,96 672,220 L672,414" stroke="#4a0a12" stroke-width="1.8" opacity="0.9"/>
+      <!-- Inner lancet arch -->
+      <path d="M174,414 L174,230 Q174,122 400,56 Q626,122 626,230 L626,414" stroke="#8a8286" stroke-width="1" opacity="0.35"/>
+      <!-- Flank side lancet arches -->
+      <path d="M44,414 L44,244 Q44,168 96,136 Q148,168 148,244 L148,414" stroke="#4a0a12" stroke-width="1.2" opacity="0.75"/>
+      <path d="M652,414 L652,244 Q652,168 704,136 Q756,168 756,244 L756,414" stroke="#4a0a12" stroke-width="1.2" opacity="0.75"/>
+      <!-- Subtle pointed apex finial -->
+      <line x1="400" y1="26" x2="400" y2="56" stroke="#a4101f" stroke-width="1.2" opacity="0.75"/>
+      <circle cx="400" cy="40" r="3" fill="#e8e0d5" opacity="0.6"/>
+      <!-- Delicate side vertical tracery diamonds -->
+      <polygon points="96,184 103,196 96,208 89,196" stroke="#a4101f" stroke-width="1.1" opacity="0.75"/>
+      <polygon points="704,184 711,196 704,208 697,196" stroke="#a4101f" stroke-width="1.1" opacity="0.75"/>
+    </g>
+
+    <!-- Soft drifting mist layers -->
+    <ellipse class="mist-a" cx="300" cy="340" rx="340" ry="64" fill="url(#mist)"/>
+    <ellipse class="mist-b" cx="500" cy="376" rx="380" ry="58" fill="url(#mist)"/>
+    <ellipse class="mist-a" cx="400" cy="288" rx="360" ry="44" fill="url(#mist)"/>
+
+    <!-- Dark scrim behind main title -->
+    <rect x="40" y="148" width="720" height="84" fill="url(#scrim)"/>
+
+    <!-- Main serif title -->
+    <g class="title-in">
+      <text x="400" y="206" text-anchor="middle" class="name" fill="#08080a" stroke="#08080a" stroke-width="7" stroke-linejoin="round" opacity="0.9">ANANT BAVISKAR</text>
+      <text x="400" y="204" text-anchor="middle" class="name" fill="#e8e0d5">ANANT BAVISKAR</text>
+    </g>
+
+    <!-- Thin crimson rule with centered diamond -->
+    <g>
+      <line x1="170" y1="240" x2="386" y2="240" stroke="#a4101f" stroke-width="1.4" opacity="0.85"/>
+      <line x1="414" y1="240" x2="630" y2="240" stroke="#a4101f" stroke-width="1.4" opacity="0.85"/>
+      <polygon points="400,232 409,240 400,248 391,240" fill="#08080a" stroke="#a4101f" stroke-width="1.6"/>
+      <circle cx="400" cy="240" r="2.2" fill="#e8e0d5"/>
+    </g>
+
+    <!-- Subtitle -->
+    <g class="sub-in">
+      <text x="400" y="294" text-anchor="middle" class="sub1" fill="#e8e0d5">Data Science <tspan fill="#a4101f">&#8594;</tspan> DevOps</text>
+      <text x="400" y="340" text-anchor="middle" class="sub2" fill="#8a8286">Building things that stay up</text>
+    </g>
+  </g>
+
+  <!-- Double gothic border & corner diamonds -->
+  <rect x="6" y="6" width="788" height="408" rx="14" fill="none" stroke="url(#frame)" stroke-width="2"/>
+  <rect x="16" y="16" width="768" height="388" rx="9" fill="none" stroke="#4a0a12" stroke-width="1" opacity="0.75"/>
+  <g fill="#a4101f">
+    <polygon points="16,10 21,16 16,22 11,16"/>
+    <polygon points="784,10 789,16 784,22 779,16"/>
+    <polygon points="16,398 21,404 16,410 11,404"/>
+    <polygon points="784,398 789,404 784,410 779,404"/>
+  </g>
+</svg>
