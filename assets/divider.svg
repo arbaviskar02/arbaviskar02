@@ -1,27 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 36" width="800" height="36" role="img" aria-label="Arcane circuit divider">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 32" width="800" height="32" role="img" aria-label="Section divider">
   <defs>
     <linearGradient id="l" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0d0d14" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#2b1b4d"/>
-      <stop offset="100%" stop-color="#5ef2ff"/>
+      <stop offset="0%" stop-color="#08080a" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#4a0a12"/>
+      <stop offset="100%" stop-color="#a4101f"/>
     </linearGradient>
     <linearGradient id="r" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#e8c26a"/>
-      <stop offset="50%" stop-color="#8b1220"/>
-      <stop offset="100%" stop-color="#0d0d14" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#a4101f"/>
+      <stop offset="35%" stop-color="#4a0a12"/>
+      <stop offset="100%" stop-color="#08080a" stop-opacity="0"/>
     </linearGradient>
     <style>
-      .p { animation: glow 3.6s ease-in-out infinite; }
-      @keyframes glow { 0%,100% { opacity: 0.65; } 50% { opacity: 1; } }
+      .p { animation: glow 6s ease-in-out infinite; }
+      @keyframes glow { 0%,100% { opacity: 0.72; } 50% { opacity: 1; } }
       @media (prefers-reduced-motion: reduce) { .p { animation: none !important; opacity: 1 !important; } }
     </style>
   </defs>
-  <line x1="20" y1="18" x2="372" y2="18" stroke="url(#l)" stroke-width="2.5"/>
-  <line x1="428" y1="18" x2="780" y2="18" stroke="url(#r)" stroke-width="2.5"/>
+  <line x1="28" y1="16" x2="378" y2="16" stroke="url(#l)" stroke-width="1.6"/>
+  <line x1="422" y1="16" x2="772" y2="16" stroke="url(#r)" stroke-width="1.6"/>
   <g class="p">
-    <polygon points="400,5 415,18 400,31 385,18" fill="#0d0d14" stroke="#e8c26a" stroke-width="2"/>
-    <polygon points="400,11 407,18 400,25 393,18" fill="#5ef2ff"/>
-    <circle cx="364" cy="18" r="2.5" fill="#5ef2ff"/>
-    <circle cx="436" cy="18" r="2.5" fill="#e8c26a"/>
+    <polygon points="400,5 412,16 400,27 388,16" fill="#08080a" stroke="#a4101f" stroke-width="1.6"/>
+    <circle cx="400" cy="16" r="2.6" fill="#e8e0d5"/>
   </g>
 </svg>
