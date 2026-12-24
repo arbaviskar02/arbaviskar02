@@ -151,10 +151,10 @@ def build_graded_assets() -> dict[str, np.ndarray]:
     }
 
 
-def make_seamless_mist(h: int, w: int) -> np.ndarray:
-    """Build 100% periodic fBm smoke texture using FFT low-pass so rolling has zero seams."""
+def make_seamless_mist() -> np.ndarray:
+    """Build 100% periodic fBm smoke texture at canonical resolution so 4K matches previews."""
     rng = np.random.default_rng(77)
-    mh, mw = max(90, h // 5), max(160, w // 5)
+    mh, mw = 108, 192
     white = rng.standard_normal((mh, mw))
     spec = np.fft.rfft2(white)
     fy = np.fft.fftfreq(mh)[:, None]
@@ -203,6 +203,47 @@ def heartbeat_signal(t: float) -> float:
     return min(1.0, b1 + b2)
 
 
+def build_frame_cache(out_w: int, out_h: int, mist_tex: np.ndarray, embers: list[dict]) -> dict:
+    """Precompute resolution-dependent grids and ember kernels once for fast 4K encoding."""
+    mh, mw = mist_tex.shape
+    my = np.linspace(0.0, 1.0, mh, dtype=np.float32)[:, None]
+    mx = np.linspace(-1.0, 1.0, mw, dtype=np.float32)[None, :]
+    radial_bg = np.exp(-((mx / 0.80) ** 2 + ((my - 0.54) / 0.54) ** 2))
+
+    vy = (np.arange(out_h, dtype=np.float32)[:, None] / out_h) * 2.0 - 1.0
+    vx = (np.arange(out_w, dtype=np.float32)[None, :] / out_w) * 2.0 - 1.0
+    vig = np.clip(1.0 - 0.42 * (vx * vx * 0.72 + vy * vy), 0.32, 1.0)
+
+    yy_f = (np.arange(out_h, dtype=np.float32)[:, None] - out_h * 0.5) / out_h
+    xx_f = (np.arange(out_w, dtype=np.float32)[None, :] - out_w * 0.5) / out_h
+    dist = np.sqrt(xx_f * xx_f + yy_f * yy_f)
+
+    # Precompute small Gaussian kernels keyed by integer radius
+    scale_res = out_h / 540.0
+    kernels: dict[int, np.ndarray] = {}
+    for e in embers:
+        rad = max(1, int(round(e["size"] * scale_res * 1.25)))
+        if rad not in kernels:
+            pad = rad * 4
+            ky, kx = np.mgrid[-pad : pad + 1, -pad : pad + 1].astype(np.float32)
+            d2 = kx * kx + ky * ky
+            sig = max(0.65, rad * 0.52)
+            kernels[rad] = (
+                np.exp(-d2 / (2.0 * sig ** 2))
+                + np.exp(-d2 / (2.0 * (sig * 2.9) ** 2)) * 0.30
+            )
+
+    return {
+        "radial_bg": radial_bg,
+        "vig": vig,
+        "dist": dist,
+        "kernels": kernels,
+        "frame_buf": np.empty((out_h, out_w, 3), dtype=np.float32),
+        "out_buf": np.empty((out_h, out_w, 3), dtype=np.uint8),
+        "mist_shifted": np.roll(mist_tex, mh // 3, axis=0),
+    }
+
+
 def render_frame(
     t: float,
     out_w: int,
@@ -210,8 +251,12 @@ def render_frame(
     assets: dict[str, np.ndarray],
     mist_tex: np.ndarray,
     embers: list[dict],
+    cache: dict | None = None,
 ) -> np.ndarray:
     """Render one RGB uint8 frame at timestamp t in [0, 8.0]."""
+    if cache is None:
+        cache = build_frame_cache(out_w, out_h, mist_tex, embers)
+
     pad_h, pad_w = assets["alpha"].shape
     src_h = pad_h - 2 * SRC_PAD
 
@@ -230,7 +275,7 @@ def render_frame(
 
     # 1. Near-black obsidian background + seamless swirling blood-red mist
     scale_res = out_h / 540.0
-    frame = np.empty((out_h, out_w, 3), dtype=np.float32)
+    frame = cache["frame_buf"]
     frame[:, :, 0] = 0.015
     frame[:, :, 1] = 0.010
     frame[:, :, 2] = 0.013
@@ -238,17 +283,17 @@ def render_frame(
     mh, mw = mist_tex.shape
     s1 = int((t * 0.032 * mw) % mw)
     s2 = int((-t * 0.019 * mw) % mw)
-    m_raw = 0.58 * np.roll(mist_tex, s1, axis=1) + 0.42 * np.roll(np.roll(mist_tex, s2, axis=1), mh // 3, axis=0)
-    my = np.linspace(0.0, 1.0, mh, dtype=np.float32)[:, None]
-    mx = np.linspace(-1.0, 1.0, mw, dtype=np.float32)[None, :]
-    radial_bg = np.exp(-((mx / 0.80) ** 2 + ((my - 0.54) / 0.54) ** 2))
-    mist_m = np.clip((m_raw - 0.34) * 1.9, 0.0, 1.0) * radial_bg
-    mist_up = np.asarray(
-        Image.fromarray((mist_m * 255.0).astype(np.uint8), mode="L").resize(
-            (out_w, out_h), Image.Resampling.BILINEAR
-        ),
-        dtype=np.float32,
-    ) / 255.0
+    m_raw = 0.58 * np.roll(mist_tex, s1, axis=1) + 0.42 * np.roll(cache["mist_shifted"], s2, axis=1)
+    mist_m = np.clip((m_raw - 0.34) * 1.9, 0.0, 1.0) * cache["radial_bg"]
+    mist_up = (
+        np.asarray(
+            Image.fromarray((mist_m * 255.0).astype(np.uint8), mode="L").resize(
+                (out_w, out_h), Image.Resampling.BICUBIC
+            ),
+            dtype=np.float32,
+        )
+        / 255.0
+    )
 
     mist_strength = mist_in * (0.72 + 0.18 * emerge + 0.36 * hb)
     frame[:, :, 0] += mist_up * (0.42 * mist_strength)
@@ -258,12 +303,9 @@ def render_frame(
     # Subtle wide atmospheric heartbeat bloom (soft pressure wave, no hard ring)
     if t > 6.08 and t < 7.50:
         rp = (t - 6.08) / 1.42
-        yy_f = (np.arange(out_h, dtype=np.float32)[:, None] - out_h * 0.5) / out_h
-        xx_f = (np.arange(out_w, dtype=np.float32)[None, :] - out_w * 0.5) / out_h
-        dist = np.sqrt(xx_f * xx_f + yy_f * yy_f)
         ring_r = 0.16 + 0.38 * ease_out_cubic(rp)
         ring_fade = ((1.0 - rp) ** 2.4) * 0.17
-        wave = np.exp(-((dist - ring_r) / 0.055) ** 2) * ring_fade
+        wave = np.exp(-((cache["dist"] - ring_r) / 0.055) ** 2) * ring_fade
         frame[:, :, 0] += wave * 0.82
         frame[:, :, 1] += wave * 0.06
         frame[:, :, 2] += wave * 0.09
@@ -388,11 +430,12 @@ def render_frame(
     roi[:, :, 2] += halo_scaled * (0.05 * halo_pow)
 
     body_a = np.clip(alpha_scaled * (0.12 + 0.88 * max(base_vis * 0.6, emerge)), 0.0, 1.0)[:, :, None]
-    roi = roi * (1.0 - body_a * 0.90) + emb_scaled
-    frame[y0 : y0 + pad_target_px, x0 : x0 + pad_target_px] = roi
+    roi *= 1.0 - body_a * 0.90
+    roi += emb_scaled
 
-    # 3. Drifting embers (4–8s)
+    # 3. Drifting embers (4–8s) using cached Gaussian kernels
     if ember_vis > 0.01:
+        kernels = cache["kernels"]
         for e in embers:
             ey = (e["y0"] - e["speed"] * max(0.0, t - 3.0)) % 1.15 - 0.05
             ex = e["x0"] + e["sway_amp"] * math.sin(t * e["sway_freq"] + e["phase"])
@@ -404,38 +447,36 @@ def render_frame(
                 continue
             sx0, sx1 = max(0, px - pad), min(out_w, px + pad + 1)
             sy0, sy1 = max(0, py - pad), min(out_h, py + pad + 1)
-            gy, gx = np.mgrid[sy0:sy1, sx0:sx1].astype(np.float32)
-            d2 = (gx - px) ** 2 + (gy - py) ** 2
-            sig = max(0.65, rad * 0.52)
-            core = np.exp(-d2 / (2.0 * sig ** 2))
-            glow = np.exp(-d2 / (2.0 * (sig * 2.9) ** 2)) * 0.30
+            kx0, ky0 = sx0 - (px - pad), sy0 - (py - pad)
+            kx1, ky1 = kx0 + (sx1 - sx0), ky0 + (sy1 - sy0)
+            kern = kernels[rad][ky0:ky1, kx0:kx1]
             tw = 0.66 + 0.34 * math.sin(t * 4.2 + e["phase"] * 2.0)
             fade_y = smoothstep(-0.04, 0.14, ey) * (1.0 - smoothstep(0.84, 1.04, ey))
             amp = ember_vis * e["depth"] * tw * fade_y
-            er = 0.96
-            eg = 0.16 + 0.58 * e["warm"]
-            eb = 0.10 + 0.34 * e["warm"]
             patch = frame[sy0:sy1, sx0:sx1]
-            patch[:, :, 0] += (core + glow) * er * amp
-            patch[:, :, 1] += (core + glow) * eg * amp
-            patch[:, :, 2] += (core + glow) * eb * amp
+            patch[:, :, 0] += kern * (0.96 * amp)
+            patch[:, :, 1] += kern * ((0.16 + 0.58 * e["warm"]) * amp)
+            patch[:, :, 2] += kern * ((0.10 + 0.34 * e["warm"]) * amp)
 
-    # 4. Filmic vignette + gentle opening fade from pure black
-    vy = (np.arange(out_h, dtype=np.float32)[:, None] / out_h) * 2.0 - 1.0
-    vx = (np.arange(out_w, dtype=np.float32)[None, :] / out_w) * 2.0 - 1.0
-    vig = np.clip(1.0 - 0.42 * (vx * vx * 0.72 + vy * vy), 0.32, 1.0)
-    frame *= vig[:, :, None]
-    frame *= smoothstep(0.0, 0.25, t)
+    # 4. Filmic vignette + gentle opening fade from pure black (in-place)
+    frame *= cache["vig"][:, :, None]
+    fade_in = smoothstep(0.0, 0.25, t)
+    if fade_in < 0.9999:
+        frame *= fade_in
 
-    return np.clip(frame * 255.0, 0, 255).astype(np.uint8)
+    np.clip(frame, 0.0, 1.0, out=frame)
+    frame *= 255.0
+    np.copyto(cache["out_buf"], frame, casting="unsafe")
+    return cache["out_buf"]
 
 
 def render_stills() -> None:
     STILLS_DIR.mkdir(parents=True, exist_ok=True)
     assets = build_graded_assets()
     out_w, out_h = 960, 540
-    mist_tex = make_seamless_mist(out_h, out_w)
+    mist_tex = make_seamless_mist()
     embers = make_embers()
+    cache = build_frame_cache(out_w, out_h, mist_tex, embers)
 
     shots = [
         ("still_1_eyes.png", 1.75),     # Act 1: red mist + eyes ignited
@@ -443,7 +484,7 @@ def render_stills() -> None:
         ("still_3_emblem.png", 6.22),   # Act 3-4: emerged hydra, embers, heartbeat pulse
     ]
     for name, t in shots:
-        rgb = render_frame(t, out_w, out_h, assets, mist_tex, embers)
+        rgb = render_frame(t, out_w, out_h, assets, mist_tex, embers, cache)
         out_path = STILLS_DIR / name
         Image.fromarray(rgb, mode="RGB").save(out_path)
         print(f"Saved {out_path} (t={t:.2f}s, {out_w}x{out_h})")
@@ -453,8 +494,9 @@ def render_video() -> None:
     out_w, out_h = 3840, 2160
     total_frames = int(round(DURATION * FPS))
     assets = build_graded_assets()
-    mist_tex = make_seamless_mist(out_h, out_w)
+    mist_tex = make_seamless_mist()
     embers = make_embers()
+    cache = build_frame_cache(out_w, out_h, mist_tex, embers)
 
     cmd = [
         "ffmpeg", "-y",
@@ -464,7 +506,7 @@ def render_video() -> None:
         "-r", str(FPS),
         "-i", "-",
         "-c:v", "libx264",
-        "-preset", "slow",
+        "-preset", "medium",
         "-crf", "15",
         "-pix_fmt", "yuv420p",
         "-movflags", "+faststart",
@@ -475,8 +517,8 @@ def render_video() -> None:
     try:
         for f_idx in range(total_frames):
             t = f_idx / FPS
-            rgb = render_frame(t, out_w, out_h, assets, mist_tex, embers)
-            proc.stdin.write(rgb.tobytes())
+            rgb = render_frame(t, out_w, out_h, assets, mist_tex, embers, cache)
+            proc.stdin.write(rgb.data)
             if f_idx % 60 == 0 or f_idx == total_frames - 1:
                 print(f"Frame {f_idx + 1}/{total_frames} (t={t:.2f}s)", flush=True)
     finally:
