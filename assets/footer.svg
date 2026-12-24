@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 132" width="800" height="132" role="img" aria-labelledby="t d">
+  <title id="t">End of Log — The Ascension Codex</title>
+  <desc id="d">Starship footer seal reading End of Log, One lab, one commit, every day.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0d14"/><stop offset="50%" stop-color="#2b1b4d"/><stop offset="100%" stop-color="#8b1220"/>
+    </linearGradient>
+    <linearGradient id="bd" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5ef2ff"/><stop offset="50%" stop-color="#e8c26a"/><stop offset="100%" stop-color="#5ef2ff"/>
+    </linearGradient>
+    <style>
+      .h { font: 800 30px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 3px; }
+      .s { font: 600 28px 'Segoe UI', system-ui, -apple-system, sans-serif; }
+      .bar { stroke-dasharray: 120 560; animation: run 7s linear infinite; }
+      @keyframes run { to { stroke-dashoffset: -680; } }
+      @media (prefers-reduced-motion: reduce) { .bar { animation: none !important; opacity: 0.7 !important; } }
+    </style>
+  </defs>
+  <rect x="4" y="4" width="792" height="124" rx="18" fill="url(#bg)" stroke="url(#bd)" stroke-width="2"/>
+  <rect class="bar" x="4" y="4" width="792" height="124" rx="18" fill="none" stroke="#5ef2ff" stroke-width="2.5" opacity="0.85"/>
+  <text x="400" y="56" text-anchor="middle" class="h" fill="#e8c26a">END OF LOG</text>
+  <text x="400" y="98" text-anchor="middle" class="s" fill="#f0f4ff">One lab, one commit, every day.</text>
+</svg>

@@ -8,7 +8,7 @@
 
 </div>
 
----
+<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
 
 ## Ship's Log — About
 
@@ -22,7 +22,7 @@ Models are only useful when they run reliably, so I'm now going deep on the othe
 > fuel        : phonk, chai, one more commit
 ```
 
----
+<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
 
 ## Cursed Techniques *(skill constellation)*
 
@@ -33,7 +33,7 @@ Grouped by what I use them for — honest about what's **Solid** and what's stil
 - **Solid:** `Python` · `Pandas` · `scikit-learn` · `SQL` · `Git`
 - **In training:** `Linux` · `Bash` · `Docker` · `Jenkins` · `Kubernetes` · `Terraform` · `AWS`
 
----
+<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
 
 ## Training Arc *(star map)*
 
@@ -48,7 +48,7 @@ Grouped by what I use them for — honest about what's **Solid** and what's stil
 | 5 | **Kubernetes** | pods, services, HPA, ingress | `QUEUED` |
 | 6 | **Cloud + IaC** | Terraform, Ansible, AWS | `QUEUED` |
 
----
+<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
 
 ## Domain Expansion *(flagship quest)*
 
@@ -59,7 +59,7 @@ Grouped by what I use them for — honest about what's **Solid** and what's stil
 
 `[01] Notebook` → `[02] Python module` → `[03] Docker image` → `[04] CI/CD pipeline` → `[05] Kubernetes`
 
----
+<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
 
 ## Relic Vault *(projects)*
 
@@ -70,7 +70,7 @@ Grouped by what I use them for — honest about what's **Solid** and what's stil
 
 <!-- TODO: add Resume vs Job Match Analyzer repository link once confirmed/published -->
 
----
+<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
 
 ## Binding Vows *(operating principles)*
 
@@ -81,7 +81,7 @@ Restrictions that make me stronger:
 - **If I automate it once, I never do it by hand again.**
 - **Every project ships with a README a stranger can follow.**
 
----
+<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
 
 ## Off the Clock
 
@@ -89,7 +89,7 @@ Restrictions that make me stronger:
 - **Playing:** Roguelikes and tactical PC games
 - **Listening:** Phonk and chill instrumentals
 
----
+<img src="assets/divider.svg" width="100%" alt="Arcane circuit divider" />
 
 ## Comms Beacon *(contact)*
 
@@ -100,3 +100,7 @@ Restrictions that make me stronger:
 - GitHub (Data Science): [github.com/Infinity0077](https://github.com/Infinity0077)
 
 Open to internships, DevOps / cloud roles and study partners.
+
+<br />
+
+<img src="assets/footer.svg" width="100%" alt="End of Log — One lab, one commit, every day." />
