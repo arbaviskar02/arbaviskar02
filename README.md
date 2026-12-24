@@ -37,6 +37,8 @@ Grouped by what I use them for — honest about what's **Solid** and what's stil
 
 ## Training Arc *(star map)*
 
+<img src="assets/roadmap.svg" width="100%" alt="Training Arc star map of 6 planets: Linux (current), Networking (next), Containers (next), CI/CD, Kubernetes, and Cloud + IaC." />
+
 | # | Sector | Focus | Status |
 |:-:|:--|:--|:--:|
 | 1 | **Linux** | processes, permissions, cron, diagnostics | `ACTIVE` |
